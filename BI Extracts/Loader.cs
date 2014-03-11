@@ -1,19 +1,42 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Data.Common;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 
-using Microsoft.Practices.EnterpriseLibrary.Data;
-
-using Footlocker.Logistics.Allocation.Factories;
+using Footlocker.Common.Utilities.File;
 using Footlocker.Logistics.Allocation.Models;
+using Footlocker.Logistics.Allocation.Services;
 
 namespace Footlocker.Logistics.BI
 {
     public class Loader
     {
+        /// <summary>
+        /// Gets the working folder.
+        /// </summary>
+        private static string WorkingFolder
+        {
+            get { return ConfigurationManager.AppSettings["WorkingFolder"]; }
+        }
+
+        /// <summary>
+        /// Gets the archive folder.
+        /// </summary>
+        private static string ArchiveFolder
+        {
+            get { return ConfigurationManager.AppSettings["ArchiveFolder"]; }
+        }
+
+        /// <summary>
+        /// Gets the archive period.
+        /// </summary>
+        private static int ArchivePeriod
+        {
+            get { return Convert.ToInt32(ConfigurationManager.AppSettings["ArchivePeriod"]); }
+        }
+
         Footlocker.Common.Utilities.LogService _log;
 
         public Loader(Footlocker.Common.Utilities.LogService log)
@@ -21,268 +44,62 @@ namespace Footlocker.Logistics.BI
             _log = log;
         }
 
-        public void Extract(string extract, string outputpath)
+        public void Extract(BiExtractRequest extract, string outputpath)
         {
-            _log.Log("Processing " + extract + ".");
-            int count = 0;
-            DbCommand SQLCommand = null;
-            IDataReader reader = null;
-            Database _database = Footlocker.Common.DatabaseService.GetSqlDatabase("AllocationContext");
-            SQLCommand = _database.GetStoredProcCommand("dbo.get" + extract + "BIExtract");
-            reader = _database.ExecuteReader(SQLCommand);
+            BiExtractDAO.Extract(extract, outputpath, this._log);
+        }
 
-            if (extract == "ExpeditePOs")
+        /// <summary>
+        /// Get the working path for the extract file.
+        /// </summary>
+        /// <param name="extractPath">The extract path.</param>
+        /// <returns>The working path for the extract path.</returns>
+        public string GetWorkingPath(string extractPath)
+        {
+            string returnValue = String.Empty;
+            string fileName = String.Empty;
+
+            this._log.Log(String.Format("Verifying working folder {0}.", WorkingFolder));
+            if (Directory.Exists(WorkingFolder))
             {
-                ExpeditePO item = null;
-
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(outputpath))
-                {
-                    while (reader.Read())
-                    {
-                        item = ExpeditePOFactory.Create(reader);
-
-                        writer.WriteLine(item.ToString('|'));
-                        count++;
-                        if ((count % Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["logcount"])) == 0)
-                        {
-                            _log.Log("Processed " + count + " items.");
-                            writer.Flush();
-                        }
-
-                    }
-                    writer.Flush();
-                    writer.Close();
-
-                    _log.Log("Finished Processing " + count + " items for " + extract + ".");
-                }
+                this._log.Log("Working folder exists.");
             }
-
-            if (extract == "RingFences")
+            else
             {
-                RingFence item = null;
-
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(outputpath))
-                {
-                    while (reader.Read())
-                    {
-                        item = RingFenceFactory.Create(reader);
-
-                        writer.WriteLine(item.ToString('|'));
-                        count++;
-                        if ((count % Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["logcount"])) == 0)
-                        {
-                            _log.Log("Processed " + count + " items.");
-                            writer.Flush();
-                        }
-                    }
-                    writer.Flush();
-                    writer.Close();
-
-                    _log.Log("Finished Processing " + count + " items for " + extract + ".");
-                }
+                this._log.Log("Creating working folder.");
+                Directory.CreateDirectory(WorkingFolder);
             }
+            this._log.Log("Getting working path.");
+            fileName = Path.GetFileName(extractPath);
+            returnValue = String.Concat(WorkingFolder, fileName);
+            this._log.Log(String.Format("Working path: {0}.", returnValue));
+            return returnValue;
+        }
 
-            if (extract == "RangePlans")
-            {
-                RangePlan item = null;
+        /// <summary>
+        /// Copy a source file to a target file.
+        /// </summary>
+        /// <param name="source">The source file.</param>
+        /// <param name="target">The target file.</param>
+        public void Copy(string source, string target)
+        {
+            this._log.Log(String.Format("Copying {0} to {1}.", source, target));
+            File.Copy(source, target, true);
+            this._log.Log("File copied.");
+        }
 
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(outputpath))
-                {
-                    while (reader.Read())
-                    {
-                        item = RangePlanFactory.Create(reader);
-
-                        writer.WriteLine(item.ToString('|'));
-                        count++;
-                        if ((count % Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["logcount"])) == 0)
-                        {
-                            _log.Log("Processed " + count + " items.");
-                            writer.Flush();
-                        }
-                    }
-
-                    writer.Flush();
-                    writer.Close();
-
-                    _log.Log("Finished Processing " + count + " items for " + extract + ".");
-                }
-            }
-
-            if (extract == "StoreRanges")
-            {
-                StoreRange item = null;
-
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(outputpath))
-                {
-                    while (reader.Read())
-                    {
-                        item = StoreRangeFactory.Create(reader);
-
-                        writer.WriteLine(item.ToString('|'));
-                        count++;
-                        if ((count % Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["logcount"])) == 0)
-                        {
-                            _log.Log("Processed " + count + " items.");
-                            writer.Flush();
-                        }
-                    }
-
-                    writer.Flush();
-                    writer.Close();
-
-                    _log.Log("Finished Processing " + count + " items for " + extract + ".");
-                }
-            }
-
-            if (extract == "Holds")
-            {
-                Hold item = null;
-
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(outputpath))
-                {
-                    while (reader.Read())
-                    {
-                        item = HoldFactory.Create(reader);
-
-                        writer.WriteLine(item.ToString('|'));
-                        count++;
-                        if ((count % Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["logcount"])) == 0)
-                        {
-                            _log.Log("Processed " + count + " items.");
-                            writer.Flush();
-                        }
-                    }
-                    writer.Flush();
-                    writer.Close();
-
-                    _log.Log("Finished Processing " + count + " items for " + extract + ".");
-                }
-            }
-
-            if (extract == "DirectToStoreSkus")
-            {
-                DirectToStoreSkuBIExtract item = null;
-
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(outputpath))
-                {
-                    while (reader.Read())
-                    {
-                        item = DirectToStoreSkuBIExtractFactory.Create(reader);
-
-                        writer.WriteLine(item.ToString('|'));
-                        count++;
-                        if ((count % Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["logcount"])) == 0)
-                        {
-                            _log.Log("Processed " + count + " items.");
-                            writer.Flush();
-                        }
-                    }
-                    writer.Flush();
-                    writer.Close();
-
-                    _log.Log("Finished Processing " + count + " items for " + extract + ".");
-                }
-            }
-
-            if (extract == "DirectToStoreConstraints")
-            {
-                DirectToStoreConstraint item = null;
-
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(outputpath))
-                {
-                    while (reader.Read())
-                    {
-                        item = DirectToStoreConstraintFactory.Create(reader);
-
-                        writer.WriteLine(item.ToString('|'));
-                        count++;
-                        if ((count % Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["logcount"])) == 0)
-                        {
-                            _log.Log("Processed " + count + " items.");
-                            writer.Flush();
-                        }
-                    }
-                    writer.Flush();
-                    writer.Close();
-
-                    _log.Log("Finished Processing " + count + " items for " + extract + ".");
-                }
-            }
-
-            if (extract == "StoreSeasonality")
-            {
-                StoreSeasonalityGroup item = null;
-
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(outputpath))
-                {
-                    while (reader.Read())
-                    {
-                        item = StoreSeasonalityGroupFactory.Create(reader);
-
-                        writer.WriteLine(item.ToString('|'));
-                        count++;
-                        if ((count % Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["logcount"])) == 0)
-                        {
-                            _log.Log("Processed " + count + " items.");
-                            writer.Flush();
-                        }
-                    }
-                    writer.Flush();
-                    writer.Close();
-
-                    _log.Log("Finished Processing " + count + " items for " + extract + ".");
-                }
-            }
-
-            if (extract == "RDQs")
-            {
-                RDQExtract item = null;
-
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(outputpath))
-                {
-                    while (reader.Read())
-                    {
-                        item = RDQExtractFactory.Create(reader);
-
-                        writer.WriteLine(item.ToString('|'));
-                        count++;
-                        if ((count % Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["logcount"])) == 0)
-                        {
-                            _log.Log("Processed " + count + " items.");
-                            writer.Flush();
-                        }
-                    }
-                    writer.Flush();
-                    writer.Close();
-
-                    _log.Log("Finished Processing " + count + " items for " + extract + ".");
-                }
-            }
-
-            if (extract == "StoreBTS")
-            {
-                StoreBTSExtract item = null;
-
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(outputpath))
-                {
-                    while (reader.Read())
-                    {
-                        item = StoreBTSExtractFactory.Create(reader);
-
-                        writer.WriteLine(item.ToString('|'));
-                        count++;
-                        if ((count % Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["logcount"])) == 0)
-                        {
-                            _log.Log("Processed " + count + " items.");
-                            writer.Flush();
-                        }
-                    }
-                    writer.Flush();
-                    writer.Close();
-
-                    _log.Log("Finished Processing " + count + " items for " + extract + ".");
-                }
-            }
+        /// <summary>
+        /// Archive the working file.
+        /// </summary>
+        /// <param name="workingPath">The path to the file to be archived.</param>
+        public void Archive(string workingPath)
+        {
+            this._log.Log(String.Format("Archiving {0} to {1}.", workingPath, ArchiveFolder));
+            FileService.ArchiveFile(workingPath, ArchiveFolder, true);
+            this._log.Log("Extract archived.");
+            this._log.Log(String.Format("Purging archived files over {0} days old.", ArchivePeriod));
+            FileService.PurgeFolder(ArchiveFolder, ArchivePeriod);
+            this._log.Log("Files purged.");
         }
     }
 }

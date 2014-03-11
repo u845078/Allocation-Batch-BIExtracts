@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
+using Footlocker.Logistics.Allocation.Models;
+
 namespace Footlocker.Logistics.BI
 {
     class Program
@@ -16,20 +18,37 @@ namespace Footlocker.Logistics.BI
             //System.Threading.Thread.Sleep(10000);
 
             Footlocker.Common.Utilities.LogService log = new Common.Utilities.LogService(args[0].Replace(".log", DateTime.Now.ToString("-yyyy-MM-dd") + ".log"));
+            string workingPath = String.Empty;
 
             try
             {
+                log.Log("************************************************************");
                 Loader loader = new Loader(log);
-                loader.Extract(args[1], args[2]);
+                workingPath = loader.GetWorkingPath(args[2]);
+                loader.Extract(new BiExtractRequest(args[1]), workingPath);
+                loader.Copy(workingPath, args[2]);
+                loader.Archive(workingPath);
 
                 return 0;
             }
             catch (Exception ex)
             {
+                Exception exp = ex;
+                bool processing = true;
+
+                do
+                {
+                    Console.WriteLine(exp.Message);
+                    if ((exp = ex.InnerException) == null)
+                    {
+                        processing = false;
+                    }
+                }
+                while (processing);
+                Console.WriteLine(ex.StackTrace);
                 log.Log("Error creating extract", Common.Alert.AlertType.Error);
                 log.Log(ex);
                 log.Log(ex.StackTrace, Common.Alert.AlertType.Error);
-
                 return 1001;
             }
         }
