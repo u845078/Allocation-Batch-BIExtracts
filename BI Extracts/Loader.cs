@@ -44,9 +44,9 @@ namespace Footlocker.Logistics.BI
             _log = log;
         }
 
-        public void Extract(BiExtractRequest extract, string outputpath)
+        public void Extract(BiExtractRequest extract, string outputpath, QuantumInstance instance)
         {
-            BiExtractDAO.Extract(extract, outputpath, this._log);
+            BiExtractDAO.Extract(extract, outputpath, this._log, instance);
         }
 
         /// <summary>

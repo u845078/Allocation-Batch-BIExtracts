@@ -14,6 +14,7 @@ namespace Footlocker.Logistics.BI
             //args[0] logfile
             //args[1] table to extract
             //args[2] output file
+            //args[3] instance
 
             //System.Threading.Thread.Sleep(10000);
 
@@ -25,7 +26,7 @@ namespace Footlocker.Logistics.BI
                 log.Log("************************************************************");
                 Loader loader = new Loader(log);
                 workingPath = loader.GetWorkingPath(args[2]);
-                loader.Extract(new BiExtractRequest(args[1]), workingPath);
+                loader.Extract(new BiExtractRequest(args[1]), workingPath, new QuantumInstance(args[3]));
                 loader.Copy(workingPath, args[2]);
                 loader.Archive(workingPath);
 
