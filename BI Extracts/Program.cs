@@ -34,19 +34,6 @@ namespace Footlocker.Logistics.BI
             }
             catch (Exception ex)
             {
-                Exception exp = ex;
-                bool processing = true;
-
-                do
-                {
-                    Console.WriteLine(exp.Message);
-                    if ((exp = ex.InnerException) == null)
-                    {
-                        processing = false;
-                    }
-                }
-                while (processing);
-                Console.WriteLine(ex.StackTrace);
                 log.Log("Error creating extract", Common.Alert.AlertType.Error);
                 log.Log(ex);
                 log.Log(ex.StackTrace, Common.Alert.AlertType.Error);

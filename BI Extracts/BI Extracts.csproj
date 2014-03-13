@@ -38,6 +38,38 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <CodeAnalysisLogFile>bin\Debug\BIExtracts.exe.CodeAnalysisLog.xml</CodeAnalysisLogFile>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSetDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\\Rule Sets</CodeAnalysisRuleSetDirectories>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisRuleDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\FxCop\\Rules</CodeAnalysisRuleDirectories>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <CodeAnalysisLogFile>bin\Release\BIExtracts.exe.CodeAnalysisLog.xml</CodeAnalysisLogFile>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSetDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\\Rule Sets</CodeAnalysisRuleSetDirectories>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisRuleDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\FxCop\\Rules</CodeAnalysisRuleDirectories>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="AllocationLibrary">
       <HintPath>C:\footlocker\AllocationLibrary.dll</HintPath>
@@ -66,11 +98,54 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="alcx0053.bat" />
+    <None Include="alcx0054.bat" />
+    <None Include="alcx0055.bat" />
+    <None Include="alcx0056.bat" />
+    <None Include="alcx0057.bat" />
+    <None Include="alcx0058.bat" />
+    <None Include="alcx0059.bat" />
+    <None Include="alcx0060.bat" />
+    <None Include="alcx0061.bat" />
+    <None Include="alcx0062.bat" />
+    <None Include="alcx1053.bat" />
+    <None Include="alcx1054.bat" />
+    <None Include="alcx1055.bat" />
+    <None Include="alcx1056.bat" />
+    <None Include="alcx1057.bat" />
+    <None Include="alcx1058.bat" />
+    <None Include="alcx1059.bat" />
+    <None Include="alcx1060.bat" />
+    <None Include="alcx1061.bat" />
+    <None Include="alcx1062.bat" />
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>copy "$(ProjectDir)alcx0053.bat" "$(TargetDir)alcx0053.bat"
+copy "$(ProjectDir)alcx0054.bat" "$(TargetDir)alcx0054.bat"
+copy "$(ProjectDir)alcx0055.bat" "$(TargetDir)alcx0055.bat"
+copy "$(ProjectDir)alcx0056.bat" "$(TargetDir)alcx0056.bat"
+copy "$(ProjectDir)alcx0057.bat" "$(TargetDir)alcx0057.bat"
+copy "$(ProjectDir)alcx0058.bat" "$(TargetDir)alcx0058.bat"
+copy "$(ProjectDir)alcx0059.bat" "$(TargetDir)alcx0059.bat"
+copy "$(ProjectDir)alcx0060.bat" "$(TargetDir)alcx0060.bat"
+copy "$(ProjectDir)alcx0061.bat" "$(TargetDir)alcx0061.bat"
+copy "$(ProjectDir)alcx0062.bat" "$(TargetDir)alcx0062.bat"
+copy "$(ProjectDir)alcx1053.bat" "$(TargetDir)alcx1053.bat"
+copy "$(ProjectDir)alcx1054.bat" "$(TargetDir)alcx1054.bat"
+copy "$(ProjectDir)alcx1055.bat" "$(TargetDir)alcx1055.bat"
+copy "$(ProjectDir)alcx1056.bat" "$(TargetDir)alcx1056.bat"
+copy "$(ProjectDir)alcx1057.bat" "$(TargetDir)alcx1057.bat"
+copy "$(ProjectDir)alcx1058.bat" "$(TargetDir)alcx1058.bat"
+copy "$(ProjectDir)alcx1059.bat" "$(TargetDir)alcx1059.bat"
+copy "$(ProjectDir)alcx1060.bat" "$(TargetDir)alcx1060.bat"
+copy "$(ProjectDir)alcx1061.bat" "$(TargetDir)alcx1061.bat"
+copy "$(ProjectDir)alcx1062.bat" "$(TargetDir)alcx1062.bat"
+</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
