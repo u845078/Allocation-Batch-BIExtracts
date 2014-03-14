@@ -74,6 +74,10 @@
     <Reference Include="AllocationLibrary">
       <HintPath>C:\footlocker\AllocationLibrary.dll</HintPath>
     </Reference>
+    <Reference Include="EntityFramework, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\footlocker\EntityFramework.dll</HintPath>
+    </Reference>
     <Reference Include="Footlocker.Common">
       <HintPath>C:\footlocker\Footlocker.Common 5.0\Footlocker.Common.dll</HintPath>
     </Reference>

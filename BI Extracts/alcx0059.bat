@@ -1,5 +1,5 @@
 ﻿
-@EHCO OFF
+@ECHO OFF
 Rem
 Rem ----------------------------------------------------------------------
 Rem  alcx0059 - BI Extract - Direct to Store Constraints - North America
@@ -26,7 +26,7 @@ rem
 ECHO **** alcx0059 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx0059 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtacts.exe %LOG_DIR%\%LOG_FILE% DirectToStoreConstraints C:\Outbound\Allocation\NA_DirectToStoreConstraints.txt 1
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% DirectToStoreConstraints C:\Outbound\Allocation\NA_DirectToStoreConstraints.txt 1
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx0059 Failed. "

@@ -7,7 +7,7 @@ Rem ----------------------------------------------------------------------
 rem
 
 SET LOG_DIR=C:\Log
-SET BIN_DIR=C:\ConsoleApps\Logistics\BIExtacts
+SET BIN_DIR=C:\ConsoleApps\Logistics\BIExtracts
 SET LOG_FILE_NO_EXT=alcx0056
 SET LOG_FILE=%LOG_FILE_NO_EXT%.log
 SET RETURN_CODE=0
