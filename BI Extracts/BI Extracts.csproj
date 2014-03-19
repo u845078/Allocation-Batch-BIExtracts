@@ -125,6 +125,26 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="alcx0053.doc" />
+    <None Include="alcx0054.doc" />
+    <None Include="alcx0055.doc" />
+    <None Include="alcx0056.doc" />
+    <None Include="alcx0057.doc" />
+    <None Include="alcx0058.doc" />
+    <None Include="alcx0059.doc" />
+    <None Include="alcx0060.doc" />
+    <None Include="alcx0061.doc" />
+    <None Include="alcx0062.doc" />
+    <None Include="alcx1053.doc" />
+    <None Include="alcx1054.doc" />
+    <None Include="alcx1055.doc" />
+    <None Include="alcx1056.doc" />
+    <None Include="alcx1057.doc" />
+    <None Include="alcx1058.doc" />
+    <None Include="alcx1059.doc" />
+    <None Include="alcx1060.doc" />
+    <None Include="alcx1061.doc" />
+    <None Include="alcx1062.doc" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
