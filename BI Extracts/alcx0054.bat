@@ -26,7 +26,7 @@ rem
 ECHO **** alcx0054 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx0054 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% RingFences C:\Outbound\Allocation\NA_RingFences.txt 1
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% RingFences C:\Outbound\Allocation\RingFences_us.txt 1
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx0054 Failed. "

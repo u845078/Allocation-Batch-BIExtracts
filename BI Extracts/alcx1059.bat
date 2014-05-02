@@ -26,7 +26,7 @@ rem
 ECHO **** alcx1059 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx1059 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% DirectToStoreConstraints C:\Outbound\Allocation\EU_DirectToStoreConstraints.txt 3
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% DirectToStoreConstraints C:\Outbound\Allocation\DirectToStoreConstraints_eur.txt 3
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx0159 Failed. "

@@ -26,7 +26,7 @@ rem
 ECHO **** alcx1053 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx1053 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% ExpeditePos C:\Outbound\Allocation\EU_ExpeditePOs.txt 3
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% ExpeditePos C:\Outbound\Allocation\OverridePOs_eur.txt 3
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx1053 Failed. "

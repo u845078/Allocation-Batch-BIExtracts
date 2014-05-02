@@ -26,7 +26,7 @@ rem
 ECHO **** alcx1060 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx1060 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% StoreSeasonality C:\Outbound\Allocation\EU_StoreSeasonality.txt 3
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% StoreSeasonality C:\Outbound\Allocation\StoreSeasonality_eur.txt 3
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx1060 Failed. "

@@ -26,7 +26,7 @@ rem
 ECHO **** alcx1057 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx1057 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts %LOG_DIR%\%LOG_FILE% Holds C:\Outbound\Allocation\EU_Holds.txt 3
+%BIN_DIR%\BIExtracts %LOG_DIR%\%LOG_FILE% Holds C:\Outbound\Allocation\Holds_eur.txt 3
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx1057 Failed. "

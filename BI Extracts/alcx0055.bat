@@ -26,7 +26,7 @@ rem
 ECHO **** alcx0055 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx0055 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% RangePlans C:\Outbound\Allocation\NA_RangePlans.txt 1
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% RangePlans C:\Outbound\Allocation\RangePlans_us.txt 1
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx0055 Failed. "

@@ -26,7 +26,7 @@ rem
 ECHO **** alcx1056 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx1056 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% StoreRanges C:\Outbound\Allocation\EU_StoreRanges.txt 3
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% StoreRanges C:\Outbound\Allocation\StoreRanges_eur.txt 3
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx1056 Failed. "
