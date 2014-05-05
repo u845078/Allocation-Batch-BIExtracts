@@ -26,7 +26,7 @@ rem
 ECHO **** alcx0058 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx0058 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% DirectToStoreSkus C:\Outbound\Allocation\DirectToStoreSKUs_us.txt 1
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% DirectToStoreSkus C:\Outbound\Allocation\DTSSKUs_us.txt 1
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx0058 Failed. "
