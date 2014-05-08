@@ -74,6 +74,10 @@
     <Reference Include="AllocationLibrary">
       <HintPath>C:\footlocker\AllocationLibrary.dll</HintPath>
     </Reference>
+    <Reference Include="edtFTPnet, Version=1.3.0.0, Culture=neutral, PublicKeyToken=4b0c991f43097782">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\FootLocker\edtFTPNet\Version 2.2.2\edtFTPnet.dll</HintPath>
+    </Reference>
     <Reference Include="EntityFramework, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\footlocker\EntityFramework.dll</HintPath>
