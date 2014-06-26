@@ -26,7 +26,7 @@ rem
 ECHO **** alcx1061 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx1061 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% Rdqs C:\Outbound\Allocation\RDQs_eur.txt 3
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% Rdqs C:\Outbound\Allocation\UAT\Europe\RDQs_eur.txt 3
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx1061 Failed. "

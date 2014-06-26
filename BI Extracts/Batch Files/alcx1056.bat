@@ -2,20 +2,20 @@
 @ECHO OFF
 Rem
 Rem ----------------------------------------------------------------------
-Rem  alcx0062 - BI Extract - Store BTS - North America
+Rem  alcx1056 - BI Extract - Store Ranges - Europe
 Rem ----------------------------------------------------------------------
 rem
 
 SET LOG_DIR=C:\Log
 SET BIN_DIR=C:\ConsoleApps\Logistics\BIExtracts
-SET LOG_FILE_NO_EXT=alcx0062
+SET LOG_FILE_NO_EXT=alcx1056
 SET LOG_FILE=%LOG_FILE_NO_EXT%.log
 SET RETURN_CODE=0
 SET ERROR_COUNT=0
 ECHO ************************************************************************ >> %LOG_DIR%\%LOG_FILE%
 ECHO ************************************************************************
-ECHO **** alcx0062 Begins %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx0062 Begins %DATE% %TIME%
+ECHO **** alcx1056 Begins %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx1056 Begins %DATE% %TIME%
 
 :BIEXTRACTS
 Rem
@@ -23,18 +23,18 @@ Rem -----------------------------------------------------------------
 Rem  Execute Program
 Rem -----------------------------------------------------------------
 rem
-ECHO **** alcx0062 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx0062 Executing %DATE% %TIME%
+ECHO **** alcx1056 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx1056 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% StoreBts C:\Outbound\Allocation\StoreBTS_us.txt 1
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% StoreRanges C:\Outbound\Allocation\UAT\Europe\StoreRanges_eur.txt 3
 
 IF %ERRORLEVEL% GTR 0 (
-        SET  ERRORMSG="alcx0062 Failed. "
+        SET  ERRORMSG="alcx1056 Failed. "
 		SET  RETURN_CODE=%ERRORLEVEL%
 		GOTO ERROR
 ) ELSE (
     SET  RETURN_CODE=0
-	GOTO END
+	    GOTO END
   )
 
 :ERROR
@@ -43,19 +43,19 @@ rem ----------------------------------------------------------------------
 rem Program has ended in an Error
 rem ----------------------------------------------------------------------
 rem
-ECHO **** alcx0062 Error %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx0062 Error %DATE% %TIME%
+ECHO **** alcx1056 Error %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx1056 Error %DATE% %TIME%
 
 ECHO **** Program has ended with an ERROR >> %LOG_DIR%\%LOG_FILE%
 ECHO **** Program has ended with an ERROR
 ECHO **** ERROR: %ERRORMSG% . RETURN CODE: %RETURN_CODE% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** ERROR: %ERRORMSG% . RETURN CODE: %RETURN_CODE%
+ECHO **** ERROR: %ERRORMSG% . RETURN CODE: %RETURN_CODET
 
 GOTO DONE
 
 :END
-ECHO **** alcx0062 Complete %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx0062 Complete %DATE% %TIME%
+ECHO **** alcx1056 Complete %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx1056 Complete %DATE% %TIME%
 
 :DONE
 ECHO **** Return Code: %RETURN_CODE% %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%

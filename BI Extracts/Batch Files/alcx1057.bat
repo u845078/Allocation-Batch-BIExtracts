@@ -2,34 +2,34 @@
 @ECHO OFF
 Rem
 Rem ----------------------------------------------------------------------
-Rem  alcx1053 - BI Extract - Expedite POs - Europe
+Rem  alcx1057 - BI Extracts - Holds - Europe
 Rem ----------------------------------------------------------------------
 rem
 
 SET LOG_DIR=C:\Log
 SET BIN_DIR=C:\ConsoleApps\Logistics\BIExtracts
-SET LOG_FILE_NO_EXT=alcx1053
+SET LOG_FILE_NO_EXT=alcx1057
 SET LOG_FILE=%LOG_FILE_NO_EXT%.log
 SET RETURN_CODE=0
 SET ERROR_COUNT=0
 ECHO ************************************************************************ >> %LOG_DIR%\%LOG_FILE%
 ECHO ************************************************************************
-ECHO **** alcx1053 Begins %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx1053 Begins %DATE% %TIME%
+ECHO **** alcx1057 Begins %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx1057 Begins %DATE% %TIME%
 
 :BIEXTRACTS
 Rem
-Rem -------------------------------------------------------
+Rem -----------------------------------------------------------------
 Rem  Execute Program
-Rem -------------------------------------------------------
+Rem -----------------------------------------------------------------
 rem
-ECHO **** alcx1053 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx1053 Executing %DATE% %TIME%
+ECHO **** alcx1057 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx1057 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% ExpeditePos C:\Outbound\Allocation\OverridePOs_eur.txt 3
+%BIN_DIR%\BIExtracts %LOG_DIR%\%LOG_FILE% Holds C:\Outbound\Allocation\UAT\Europe\Holds_eur.txt 3
 
 IF %ERRORLEVEL% GTR 0 (
-        SET  ERRORMSG="alcx1053 Failed. "
+        SET  ERRORMSG="alcx1057 Failed. "
 		SET  RETURN_CODE=%ERRORLEVEL%
 		GOTO ERROR
 ) ELSE (
@@ -43,8 +43,8 @@ rem ----------------------------------------------------------------------
 rem Program has ended in an Error
 rem ----------------------------------------------------------------------
 rem
-ECHO **** alcx1053 Error %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx1053 Error %DATE% %TIME%
+ECHO **** alcx1057 Error %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx1057 Error %DATE% %TIME%
 
 ECHO **** Program has ended with an ERROR >> %LOG_DIR%\%LOG_FILE%
 ECHO **** Program has ended with an ERROR
@@ -54,8 +54,8 @@ ECHO **** ERROR: %ERRORMSG% . RETURN CODE: %RETURN_CODE%
 GOTO DONE
 
 :END
-ECHO **** alcx1053 Complete %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx1053 Complete %DATE% %TIME%
+ECHO **** alcx1057 Complete %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx1057 Complete %DATE% %TIME%
 
 :DONE
 ECHO **** Return Code: %RETURN_CODE% %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%

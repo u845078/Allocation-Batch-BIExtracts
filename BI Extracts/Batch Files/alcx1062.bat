@@ -26,7 +26,7 @@ rem
 ECHO **** alcx1062 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx1062 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% StoreBts C:\Outbound\Allocation\StoreBTS_eur.txt 3
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% StoreBts C:\Outbound\Allocation\UAT\Europe\StoreBTS_eur.txt 3
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx1062 Failed. "

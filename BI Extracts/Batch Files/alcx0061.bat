@@ -2,34 +2,34 @@
 @ECHO OFF
 Rem
 Rem ----------------------------------------------------------------------
-Rem  alcx0057 - BI Extract - Holds - North America
+Rem  alcx0061 - BI Extract - RDQs - North America
 Rem ----------------------------------------------------------------------
 rem
 
 SET LOG_DIR=C:\Log
 SET BIN_DIR=C:\ConsoleApps\Logistics\BIExtracts
-SET LOG_FILE_NO_EXT=alcx0057
+SET LOG_FILE_NO_EXT=alcx0061
 SET LOG_FILE=%LOG_FILE_NO_EXT%.log
 SET RETURN_CODE=0
 SET ERROR_COUNT=0
 ECHO ************************************************************************ >> %LOG_DIR%\%LOG_FILE%
 ECHO ************************************************************************
-ECHO **** alcx0057 Begins %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx0057 Begins %DATE% %TIME%
+ECHO **** alcx0061 Begins %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx0061 Begins %DATE% %TIME%
 
-:BIEXTRACT
+:BIEXTRACTS
 Rem
 Rem -----------------------------------------------------------------
 Rem  Execute Program
 Rem -----------------------------------------------------------------
 rem
-ECHO **** alcx0057 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx0057 Executing %DATE% %TIME%
+ECHO **** alcx0061 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx0061 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% Holds C:\Outbound\Allocation\Holds_us.txt 1
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% Rdqs C:\Outbound\Allocation\UAT\USA\RDQs_us.txt 1
 
 IF %ERRORLEVEL% GTR 0 (
-        SET  ERRORMSG="alcx0057 Failed. "
+        SET  ERRORMSG="alcx0061 Failed. "
 		SET  RETURN_CODE=%ERRORLEVEL%
 		GOTO ERROR
 ) ELSE (
@@ -43,8 +43,8 @@ rem ----------------------------------------------------------------------
 rem Program has ended in an Error
 rem ----------------------------------------------------------------------
 rem
-ECHO **** alcx0057 Error %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx0057 Error %DATE% %TIME%
+ECHO **** alcx0061 Error %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx0061 Error %DATE% %TIME%
 
 ECHO **** Program has ended with an ERROR >> %LOG_DIR%\%LOG_FILE%
 ECHO **** Program has ended with an ERROR
@@ -54,8 +54,8 @@ ECHO **** ERROR: %ERRORMSG% . RETURN CODE: %RETURN_CODE%
 GOTO DONE
 
 :END
-ECHO **** alcx0057 Complete %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
-ECHO **** alcx0057 Complete %DATE% %TIME%
+ECHO **** alcx0061 Complete %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
+ECHO **** alcx0061 Complete %DATE% %TIME%
 
 :DONE
 ECHO **** Return Code: %RETURN_CODE% %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
