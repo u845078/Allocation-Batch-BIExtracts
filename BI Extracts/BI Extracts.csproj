@@ -172,6 +172,7 @@ copy "$(ProjectDir)Batch FIles\alcx1059.bat" "$(TargetDir)alcx1059.bat"
 copy "$(ProjectDir)Batch FIles\alcx1060.bat" "$(TargetDir)alcx1060.bat"
 copy "$(ProjectDir)Batch FIles\alcx1061.bat" "$(TargetDir)alcx1061.bat"
 copy "$(ProjectDir)Batch FIles\alcx1062.bat" "$(TargetDir)alcx1062.bat"
+copy "C:\Footlocker\EntityFramework.dll" "$(TargetDir)EntityFramework.dll"
 </PostBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
