@@ -108,6 +108,15 @@
   <ItemGroup>
     <None Include="Batch Files\alcx0053.bat" />
     <None Include="Batch Files\alcx0054.bat" />
+    <None Include="Batch Files\alcx2053.bat" />
+    <None Include="Batch Files\alcx2054.bat" />
+    <None Include="Batch Files\alcx2056.bat" />
+    <None Include="Batch Files\alcx2057.bat" />
+    <None Include="Batch Files\alcx2058.bat" />
+    <None Include="Batch Files\alcx2059.bat" />
+    <None Include="Batch Files\alcx2060.bat" />
+    <None Include="Batch Files\alcx2061.bat" />
+    <None Include="Batch Files\alcx2062.bat" />
     <None Include="Batch Files\Unused\alcx0055.bat" />
     <None Include="Batch Files\alcx0056.bat" />
     <None Include="Batch Files\alcx0057.bat" />
@@ -173,6 +182,15 @@ copy "$(ProjectDir)Batch FIles\alcx1060.bat" "$(TargetDir)alcx1060.bat"
 copy "$(ProjectDir)Batch FIles\alcx1061.bat" "$(TargetDir)alcx1061.bat"
 copy "$(ProjectDir)Batch FIles\alcx1062.bat" "$(TargetDir)alcx1062.bat"
 copy "C:\Footlocker\EntityFramework.dll" "$(TargetDir)EntityFramework.dll"
+copy "$(ProjectDir)Batch FIles\alcx2053.bat" "$(TargetDir)alcx2053.bat"
+copy "$(ProjectDir)Batch FIles\alcx2054.bat" "$(TargetDir)alcx2054.bat"
+copy "$(ProjectDir)Batch FIles\alcx2056.bat" "$(TargetDir)alcx2056.bat"
+copy "$(ProjectDir)Batch FIles\alcx2057.bat" "$(TargetDir)alcx2057.bat"
+copy "$(ProjectDir)Batch FIles\alcx2058.bat" "$(TargetDir)alcx2058.bat"
+copy "$(ProjectDir)Batch FIles\alcx2059.bat" "$(TargetDir)alcx2059.bat"
+copy "$(ProjectDir)Batch FIles\alcx2060.bat" "$(TargetDir)alcx2060.bat"
+copy "$(ProjectDir)Batch FIles\alcx2061.bat" "$(TargetDir)alcx2061.bat"
+copy "$(ProjectDir)Batch FIles\alcx2062.bat" "$(TargetDir)alcx2062.bat"
 </PostBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

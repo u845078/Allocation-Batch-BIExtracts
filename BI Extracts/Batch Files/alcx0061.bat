@@ -5,9 +5,13 @@ Rem ----------------------------------------------------------------------
 Rem  alcx0061 - BI Extract - RDQs - North America
 Rem ----------------------------------------------------------------------
 rem
+rem set directory to that of script, then go up one and down to Common
+cd %~dp0
+cd ..\Common
 
-SET LOG_DIR=C:\Log
-SET BIN_DIR=C:\ConsoleApps\Logistics\BIExtracts
+CALL ALLOC_ENV.bat 1
+
+SET BIN_DIR=%CONSOLE_DIR%\BIExtracts
 SET LOG_FILE_NO_EXT=alcx0061
 SET LOG_FILE=%LOG_FILE_NO_EXT%.log
 SET RETURN_CODE=0
@@ -26,7 +30,7 @@ rem
 ECHO **** alcx0061 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx0061 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% Rdqs C:\Outbound\Allocation\UAT\USA\RDQs_us.txt 1
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% Rdqs %OUTPUT_DIR%\na.lockers.RDQs.txt 1
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx0061 Failed. "
@@ -62,4 +66,4 @@ ECHO **** Return Code: %RETURN_CODE% %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** Return Code: %RETURN_CODE% %DATE% %TIME%
 ECHO ************************************************************************ >> %LOG_DIR%\%LOG_FILE%
 ECHO ************************************************************************
-"C:\Program Files\BMC Software\CONTROL-M Agent\MLWWEB07\EXE\_exit.exe" %RETURN_CODE%
+%CONTROL_M_DIR%\_exit.exe %RETURN_CODE%

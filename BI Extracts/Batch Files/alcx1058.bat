@@ -5,9 +5,13 @@ Rem -------------------------------------------------------------------------
 Rem  alcx1058 - BI Extract - Direct to Store SKUs - Europe
 Rem -------------------------------------------------------------------------
 rem
+rem set directory to that of script, then go up one and down to Common
+cd %~dp0
+cd ..\Common
 
-SET LOG_DIR=C:\LOG
-SET BIN_DIR=C:\ConsoleApps\Logistics\BIExtracts
+CALL ALLOC_ENV.bat 3
+
+SET BIN_DIR=%CONSOLE_DIR%\BIExtracts
 SET LOG_FILE_NO_EXT=alcx1058
 SET LOG_FILE=%LOG_FILE_NO_EXT%.log
 SET RETURN_CODE=0
@@ -26,7 +30,7 @@ rem
 ECHO **** alcx1058 Executing %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** alcx1058 Executing %DATE% %TIME%
 
-%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% DirectToStoreSkus C:\Outbound\Allocation\UAT\Europe\DTSSKUs_eur.txt 3
+%BIN_DIR%\BIExtracts.exe %LOG_DIR%\%LOG_FILE% DirectToStoreSkus %OUTPUT_DIR%\DTSSKUs_eur.txt 3
 
 IF %ERRORLEVEL% GTR 0 (
         SET  ERRORMSG="alcx1058 Failed. "
@@ -62,4 +66,4 @@ ECHO **** Return Code: %RETURN_CODE% %DATE% %TIME% >> %LOG_DIR%\%LOG_FILE%
 ECHO **** Return Code: %RETURN_CODE% %DATE% %TIME%
 ECHO ************************************************************************ >> %LOG_DIR%\%LOG_FILE%
 ECHO ************************************************************************
-"C:\Program Files\BMC Software\CONTROL-M Agent\MLWWEB07\EXE\_exit.exe" %RETURN_CODE%
+%CONTROL_M_DIR%\_exit.exe %RETURN_CODE%
