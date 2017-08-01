@@ -106,58 +106,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Batch Files\alcx0053.bat" />
-    <None Include="Batch Files\alcx0054.bat" />
-    <None Include="Batch Files\alcx2053.bat" />
-    <None Include="Batch Files\alcx2054.bat" />
-    <None Include="Batch Files\alcx2056.bat" />
-    <None Include="Batch Files\alcx2057.bat" />
-    <None Include="Batch Files\alcx2058.bat" />
-    <None Include="Batch Files\alcx2059.bat" />
-    <None Include="Batch Files\alcx2060.bat" />
-    <None Include="Batch Files\alcx2061.bat" />
-    <None Include="Batch Files\alcx2062.bat" />
-    <None Include="Batch Files\Unused\alcx0055.bat" />
-    <None Include="Batch Files\alcx0056.bat" />
-    <None Include="Batch Files\alcx0057.bat" />
-    <None Include="Batch Files\alcx0058.bat" />
-    <None Include="Batch Files\alcx0059.bat" />
-    <None Include="Batch Files\alcx0060.bat" />
-    <None Include="Batch Files\alcx0061.bat" />
-    <None Include="Batch Files\alcx0062.bat" />
-    <None Include="Batch Files\alcx1053.bat" />
-    <None Include="Batch Files\alcx1054.bat" />
-    <None Include="Batch Files\Unused\alcx1055.bat" />
-    <None Include="Batch Files\alcx1056.bat" />
-    <None Include="Batch Files\alcx1057.bat" />
-    <None Include="Batch Files\alcx1058.bat" />
-    <None Include="Batch Files\alcx1059.bat" />
-    <None Include="Batch Files\alcx1060.bat" />
-    <None Include="Batch Files\alcx1061.bat" />
-    <None Include="Batch Files\alcx1062.bat" />
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Batch Documentation\alcx0053.doc" />
-    <None Include="Batch Documentation\alcx0054.doc" />
-    <None Include="Batch Documentation\alcx0055.doc" />
-    <None Include="Batch Documentation\alcx0056.doc" />
-    <None Include="Batch Documentation\alcx0057.doc" />
-    <None Include="Batch Documentation\alcx0058.doc" />
-    <None Include="Batch Documentation\alcx0059.doc" />
-    <None Include="Batch Documentation\alcx0060.doc" />
-    <None Include="Batch Documentation\alcx0061.doc" />
-    <None Include="Batch Documentation\alcx0062.doc" />
-    <None Include="Batch Documentation\alcx1053.doc" />
-    <None Include="Batch Documentation\alcx1054.doc" />
-    <None Include="Batch Documentation\alcx1055.doc" />
-    <None Include="Batch Documentation\alcx1056.doc" />
-    <None Include="Batch Documentation\alcx1057.doc" />
-    <None Include="Batch Documentation\alcx1058.doc" />
-    <None Include="Batch Documentation\alcx1059.doc" />
-    <None Include="Batch Documentation\alcx1060.doc" />
-    <None Include="Batch Documentation\alcx1061.doc" />
-    <None Include="Batch Documentation\alcx1062.doc" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
