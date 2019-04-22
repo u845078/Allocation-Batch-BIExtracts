@@ -28,7 +28,7 @@ namespace Footlocker.Logistics.BI
                 workingPath = loader.GetWorkingPath(args[2]);
                 loader.Extract(new BiExtractRequest(args[1]), workingPath, new QuantumInstance(args[3]));
                 loader.Copy(workingPath, args[2]);
-                //loader.Archive(workingPath);
+                loader.Archive(workingPath);
 
                 return 0;
             }
