@@ -27,11 +27,9 @@ Global
 		{8EAA1753-D60D-4729-A7C0-0A5566461E32}.Release|x86.ActiveCfg = Release|x86
 		{8EAA1753-D60D-4729-A7C0-0A5566461E32}.Release|x86.Build.0 = Release|x86
 		{27712BD0-F667-4F46-98FC-6564EBC49659}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{27712BD0-F667-4F46-98FC-6564EBC49659}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{27712BD0-F667-4F46-98FC-6564EBC49659}.Debug|x86.ActiveCfg = Debug|Any CPU
 		{27712BD0-F667-4F46-98FC-6564EBC49659}.Debug|x86.Build.0 = Debug|Any CPU
 		{27712BD0-F667-4F46-98FC-6564EBC49659}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{27712BD0-F667-4F46-98FC-6564EBC49659}.Release|Any CPU.Build.0 = Release|Any CPU
 		{27712BD0-F667-4F46-98FC-6564EBC49659}.Release|x86.ActiveCfg = Release|Any CPU
 		{27712BD0-F667-4F46-98FC-6564EBC49659}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
@@ -39,8 +37,8 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 		SolutionGuid = {19D4A37E-47B5-4FC1-A132-168C7EAE41A1}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
 		SccNumberOfProjects = 3
