@@ -8,7 +8,7 @@ using Footlocker.Logistics.Allocation.BI_Extracts.Models;
 
 namespace Footlocker.Logistics.Allocation.BI_Extracts.Factories
 {
-    public interface IBIExtractFactory<T> where T : BILayout
+    public interface IBIExtractFactory<out T> where T : BILayout
     {
         /// <summary>
         /// Create a new business intelligence extract.

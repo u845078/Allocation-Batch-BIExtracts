@@ -76,7 +76,7 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts.Extracts
             FileService.ArchiveFile(workingPath, _appConfig.ArchiveFolder, true);
 
             _log.Log("Extract archived.");
-            _log.Log(String.Format("Purging archived files over {0} days old.", _appConfig.ArchivePeriod));
+            _log.Log(string.Format("Purging archived files over {0} days old.", _appConfig.ArchivePeriod));
             FileService.PurgeFolder(_appConfig.ArchiveFolder, _appConfig.ArchivePeriod);
             _log.Log("Files purged.");
         }

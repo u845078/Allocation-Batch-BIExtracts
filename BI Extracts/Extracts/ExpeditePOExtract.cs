@@ -19,7 +19,7 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts.Extracts
         {
             _extractStoredProcedure = "dbo.getExpeditePOsBIExtract";
             expeditePOFactory = new ExpeditePOFactory();
-            _factory = (IBIExtractFactory<BILayout>)expeditePOFactory;
+            _factory = expeditePOFactory;
         }
     }
 }

@@ -6,6 +6,9 @@ using Footlocker.Logistics.Allocation.BI_Extracts.DAO;
 using System.Data;
 using Footlocker.Logistics.Allocation.BI_Extracts.Models;
 using Footlocker.Logistics.Allocation.BI_Extracts.Factories;
+using Footlocker.Logistics.Allocation.BI_Extracts.Extracts;
+using Footlocker.Logistics.Allocation.BI_Extracts;
+using Footlocker.Common.Utilities;
 
 namespace UnitTests
 {
@@ -102,5 +105,20 @@ namespace UnitTests
                 Assert.AreEqual("5/2/2019 5:21:52 PM", rec.CreateDateString);
             }
         }
+
+        // This was here to make sure the extract would work
+        //[TestMethod]
+        //public void ExtractTest()
+        //{
+        //    string[] parms = new string[4] { "logfile.txt", "ExpeditePos", "c:\\outbound\\allocation\\US\\Lockers\\na.lockers.OverridePOs.txt", "1" };
+
+        //    ApplicationConfig appConfig = new ApplicationConfig(parms, null);
+        //    FakeBIExtractDAO testDAO = new FakeBIExtractDAO();
+
+        //    LogService log = new LogService(appConfig.LogFileName);
+
+        //    ExpeditePOExtract extract = new ExpeditePOExtract(log, appConfig, testDAO);
+        //    extract.Extract();
+        //}
     }
 }
