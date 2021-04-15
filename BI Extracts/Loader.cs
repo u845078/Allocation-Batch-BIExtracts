@@ -9,7 +9,7 @@ using Footlocker.Common.Utilities.File;
 using Footlocker.Logistics.Allocation.Models;
 using Footlocker.Logistics.Allocation.Services;
 
-namespace Footlocker.Logistics.BI
+namespace Footlocker.Logistics.Allocation.BI_Extracts
 {
     public class Loader
     {

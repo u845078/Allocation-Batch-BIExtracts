@@ -1,18 +1,16 @@
 ﻿
-Microsoft Visual Studio Solution File, Format Version 11.00
-# Visual Studio 2010
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31129.286
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BI Extracts", "BI Extracts\BI Extracts.csproj", "{8EAA1753-D60D-4729-A7C0-0A5566461E32}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTests", "UnitTests\UnitTests.csproj", "{27712BD0-F667-4F46-98FC-6564EBC49659}"
+	ProjectSection(ProjectDependencies) = postProject
+		{8EAA1753-D60D-4729-A7C0-0A5566461E32} = {8EAA1753-D60D-4729-A7C0-0A5566461E32}
+	EndProjectSection
+EndProject
 Global
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 2
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = http://mlwweb09:8080/tfs/defaultcollection
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = BI\u0020Extracts\\BI\u0020Extracts.csproj
-		SccProjectName1 = BI\u0020Extracts
-		SccLocalPath1 = BI\u0020Extracts
-	EndGlobalSection
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Debug|x86 = Debug|x86
@@ -28,8 +26,32 @@ Global
 		{8EAA1753-D60D-4729-A7C0-0A5566461E32}.Release|Any CPU.Build.0 = Release|Any CPU
 		{8EAA1753-D60D-4729-A7C0-0A5566461E32}.Release|x86.ActiveCfg = Release|x86
 		{8EAA1753-D60D-4729-A7C0-0A5566461E32}.Release|x86.Build.0 = Release|x86
+		{27712BD0-F667-4F46-98FC-6564EBC49659}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27712BD0-F667-4F46-98FC-6564EBC49659}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27712BD0-F667-4F46-98FC-6564EBC49659}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{27712BD0-F667-4F46-98FC-6564EBC49659}.Debug|x86.Build.0 = Debug|Any CPU
+		{27712BD0-F667-4F46-98FC-6564EBC49659}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27712BD0-F667-4F46-98FC-6564EBC49659}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27712BD0-F667-4F46-98FC-6564EBC49659}.Release|x86.ActiveCfg = Release|Any CPU
+		{27712BD0-F667-4F46-98FC-6564EBC49659}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {19D4A37E-47B5-4FC1-A132-168C7EAE41A1}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 3
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://mlwweb05:8080/tfs/defaultcollection
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = BI\u0020Extracts\\BI\u0020Extracts.csproj
+		SccProjectName1 = BI\u0020Extracts
+		SccLocalPath1 = BI\u0020Extracts
+		SccProjectUniqueName2 = UnitTests\\UnitTests.csproj
+		SccProjectName2 = UnitTests
+		SccLocalPath2 = UnitTests
 	EndGlobalSection
 EndGlobal
