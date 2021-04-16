@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Footlocker.Logistics.Allocation.Models;
 using Footlocker.Common.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Footlocker.Logistics.Allocation.BI_Extracts.DAO;
@@ -29,22 +28,15 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts
 
             serviceLocator.Register("ExpeditePos", new ExpeditePOExtract(log, configSettings, biExtractDAO));
 
-            //string workingPath;
-
             try
             {
                 log.Log("************************************************************");
-                //Loader loader = new Loader(log);
-                //workingPath = loader.GetWorkingPath(configSettings.OutputFile);
+
                 biExtract = serviceLocator.Locate<IBIExtract>(configSettings.BIExtractType);
 
                 biExtract.Extract();
-                biExtract.Copy(configSettings.WorkingFileName, configSettings.ExtractFileName);
+                biExtract.Copy(configSettings.WorkingFileName, configSettings.OutputFile);
                 biExtract.Archive(configSettings.WorkingFileName);
-
-                //loader.Extract(new BiExtractRequest(configSettings.BIExtractType), workingPath, new QuantumInstance(configSettings.InstanceID));
-                //loader.Copy(workingPath, configSettings.OutputFile);
-                //loader.Archive(workingPath);
 
                 return 0;
             }

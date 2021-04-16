@@ -81,9 +81,6 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="AllocationLibrary">
-      <HintPath>C:\footlocker\AllocationLibrary.dll</HintPath>
-    </Reference>
     <Reference Include="Footlocker.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Footlocker.Common 5.0\Footlocker.Common.dll</HintPath>
@@ -114,7 +111,6 @@
     <Compile Include="Extracts\IBIExtract.cs" />
     <Compile Include="Factories\ExpeditePOFactory.cs" />
     <Compile Include="Factories\IBIExtractFactory.cs" />
-    <Compile Include="Loader.cs" />
     <Compile Include="Models\BILayout.cs" />
     <Compile Include="Models\ExpeditePO.cs" />
     <Compile Include="Models\IRecordLayout.cs" />
