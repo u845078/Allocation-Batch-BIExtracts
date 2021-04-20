@@ -12,7 +12,7 @@ using Footlocker.Common.Utilities;
 
 namespace UnitTests
 {
-    public class FakeBIExtractDAO : IBIExtractDAO
+    public class FakeExpeditePODAO : IBIExtractDAO
     {
         public IDataReader GetData(string storedProcedure)
         {
@@ -89,7 +89,7 @@ namespace UnitTests
         [TestMethod]
         public void FactoryTest()
         {
-            FakeBIExtractDAO testDAO = new FakeBIExtractDAO();
+            FakeExpeditePODAO testDAO = new FakeExpeditePODAO();
             IDataReader dr = testDAO.GetData("");
             ExpeditePOFactory factory = new ExpeditePOFactory();
             ExpeditePO rec;

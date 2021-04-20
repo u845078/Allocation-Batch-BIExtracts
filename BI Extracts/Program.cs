@@ -27,6 +27,8 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts
             BIExtractDAO biExtractDAO = new BIExtractDAO(configSettings);
 
             serviceLocator.Register("ExpeditePos", new ExpeditePOExtract(log, configSettings, biExtractDAO));
+            serviceLocator.Register("RingFences", new RingFenceExtract(log, configSettings, biExtractDAO));
+            serviceLocator.Register("StoreRanges", new StoreRangeExtract(log, configSettings, biExtractDAO));
 
             try
             {

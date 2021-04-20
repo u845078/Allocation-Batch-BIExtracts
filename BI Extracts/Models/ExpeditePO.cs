@@ -19,7 +19,7 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts.Models
             get
             {
                 if (DeliveryDate.HasValue)
-                    return DeliveryDate.Value.ToString("M/d/yyyy hh:mm:ss tt");
+                    return DeliveryDate.Value.ToString("M/d/yyyy h:mm:ss tt");
                 else
                     return "";
             }
@@ -31,7 +31,7 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts.Models
         {
             get
             {
-                return OverrideDate.ToString("M/d/yyyy hh:mm:ss tt");
+                return OverrideDate.ToString("M/d/yyyy h:mm:ss tt");
             }
         }
 

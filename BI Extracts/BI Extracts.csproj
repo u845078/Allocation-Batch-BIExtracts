@@ -18,6 +18,21 @@
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
     <PlatformTarget>x86</PlatformTarget>
@@ -107,13 +122,33 @@
     <Compile Include="DAO\BIExtractDAO.cs" />
     <Compile Include="DAO\IBIExtractDAO.cs" />
     <Compile Include="Extracts\BaseExtract.cs" />
+    <Compile Include="Extracts\DirectToStoreConstraintExtract.cs" />
+    <Compile Include="Extracts\DirectToStoreSKUExtract.cs" />
     <Compile Include="Extracts\ExpeditePOExtract.cs" />
+    <Compile Include="Extracts\FOQExtract.cs" />
+    <Compile Include="Extracts\HoldExtract.cs" />
     <Compile Include="Extracts\IBIExtract.cs" />
+    <Compile Include="Extracts\RDQExtract.cs" />
+    <Compile Include="Extracts\RingFenceExtract.cs" />
+    <Compile Include="Extracts\StoreBTSExtract.cs" />
+    <Compile Include="Extracts\StoreRangeExtract.cs" />
+    <Compile Include="Extracts\StoreSeasonalityExtract.cs" />
     <Compile Include="Factories\ExpeditePOFactory.cs" />
     <Compile Include="Factories\IBIExtractFactory.cs" />
+    <Compile Include="Factories\RingFenceFactory.cs" />
+    <Compile Include="Factories\StoreRangeFactory.cs" />
     <Compile Include="Models\BILayout.cs" />
+    <Compile Include="Models\DTSConstraint.cs" />
+    <Compile Include="Models\DTSSKU.cs" />
     <Compile Include="Models\ExpeditePO.cs" />
+    <Compile Include="Models\FOQ.cs" />
+    <Compile Include="Models\Hold.cs" />
     <Compile Include="Models\IRecordLayout.cs" />
+    <Compile Include="Models\RDQ.cs" />
+    <Compile Include="Models\RingFence.cs" />
+    <Compile Include="Models\StoreBTS.cs" />
+    <Compile Include="Models\StoreRange.cs" />
+    <Compile Include="Models\StoreSeasonalty.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ServiceLocator.cs" />
@@ -124,7 +159,13 @@
     </None>
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>
