@@ -11,13 +11,13 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts.Extracts
 {
     public class DirectToStoreConstraintExtract : BaseExtract, IBIExtract
     {
-        readonly ExpeditePOFactory dtsConstraintFactory;
+        readonly DTSConstraintFactory dtsConstraintFactory;
 
         public DirectToStoreConstraintExtract(LogService log, ApplicationConfig appConfig, IBIExtractDAO biExtractDAO)
             : base(log, appConfig, biExtractDAO)
         {
             _extractStoredProcedure = "dbo.getDirectToStoreConstraintsBIExtract";
-            dtsConstraintFactory = new ExpeditePOFactory();
+            dtsConstraintFactory = new DTSConstraintFactory();
             _factory = dtsConstraintFactory;
         }
     }

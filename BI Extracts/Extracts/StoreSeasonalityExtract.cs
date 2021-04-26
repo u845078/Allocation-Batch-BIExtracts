@@ -11,13 +11,13 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts.Extracts
 {
     public class StoreSeasonalityExtract : BaseExtract, IBIExtract
     {
-        readonly ExpeditePOFactory storeSeasonalityFactory;
+        readonly StoreSeasonalityFactory storeSeasonalityFactory;
 
         public StoreSeasonalityExtract(LogService log, ApplicationConfig appConfig, IBIExtractDAO biExtractDAO)
             : base(log, appConfig, biExtractDAO)
         {
             _extractStoredProcedure = "dbo.getStoreSeasonalityBIExtract";
-            storeSeasonalityFactory = new ExpeditePOFactory();
+            storeSeasonalityFactory = new StoreSeasonalityFactory();
             _factory = storeSeasonalityFactory;
         }
     }
