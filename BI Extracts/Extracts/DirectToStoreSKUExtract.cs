@@ -11,13 +11,13 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts.Extracts
 {
     public class DirectToStoreSKUExtract : BaseExtract, IBIExtract
     {
-        readonly ExpeditePOFactory dtsSKUFactory;
+        readonly DTSSKUFactory dtsSKUFactory;
 
         public DirectToStoreSKUExtract(LogService log, ApplicationConfig appConfig, IBIExtractDAO biExtractDAO)
             : base(log, appConfig, biExtractDAO)
         {
             _extractStoredProcedure = "dbo.getDirectToStoreSkusBIExtract";
-            dtsSKUFactory = new ExpeditePOFactory();
+            dtsSKUFactory = new DTSSKUFactory();
             _factory = dtsSKUFactory;
         }
     }

@@ -65,7 +65,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppConfigTests.cs" />
+    <Compile Include="DTSSKUTests.cs" />
     <Compile Include="ExpeditePOTests.cs" />
+    <Compile Include="HoldTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RingFenceTests.cs" />
     <Compile Include="StoreRangeTests.cs" />

@@ -133,7 +133,9 @@
     <Compile Include="Extracts\StoreBTSExtract.cs" />
     <Compile Include="Extracts\StoreRangeExtract.cs" />
     <Compile Include="Extracts\StoreSeasonalityExtract.cs" />
+    <Compile Include="Factories\DTSSKUFactory.cs" />
     <Compile Include="Factories\ExpeditePOFactory.cs" />
+    <Compile Include="Factories\HoldFactory.cs" />
     <Compile Include="Factories\IBIExtractFactory.cs" />
     <Compile Include="Factories\RingFenceFactory.cs" />
     <Compile Include="Factories\StoreRangeFactory.cs" />

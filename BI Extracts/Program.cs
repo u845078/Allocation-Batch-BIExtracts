@@ -29,6 +29,8 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts
             serviceLocator.Register("ExpeditePos", new ExpeditePOExtract(log, configSettings, biExtractDAO));
             serviceLocator.Register("RingFences", new RingFenceExtract(log, configSettings, biExtractDAO));
             serviceLocator.Register("StoreRanges", new StoreRangeExtract(log, configSettings, biExtractDAO));
+            serviceLocator.Register("Holds", new HoldExtract(log, configSettings, biExtractDAO));
+            serviceLocator.Register("DirectToStoreSkus", new DirectToStoreSKUExtract(log, configSettings, biExtractDAO));
 
             try
             {
