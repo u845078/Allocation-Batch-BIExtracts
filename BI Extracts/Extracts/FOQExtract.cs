@@ -11,13 +11,13 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts.Extracts
 {
     public class FOQExtract : BaseExtract, IBIExtract
     {
-        readonly ExpeditePOFactory foqFactory;
+        readonly FOQFactory foqFactory;
 
         public FOQExtract(LogService log, ApplicationConfig appConfig, IBIExtractDAO biExtractDAO)
             : base(log, appConfig, biExtractDAO)
         {
             _extractStoredProcedure = "dbo.GetFOQBIExtract";
-            foqFactory = new ExpeditePOFactory();
+            foqFactory = new FOQFactory();
             _factory = foqFactory;
         }
     }

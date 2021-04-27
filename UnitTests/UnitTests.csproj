@@ -68,6 +68,7 @@
     <Compile Include="DTSConstraintTests.cs" />
     <Compile Include="DTSSKUTests.cs" />
     <Compile Include="ExpeditePOTests.cs" />
+    <Compile Include="FOQTests.cs" />
     <Compile Include="HoldTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RDQTests.cs" />

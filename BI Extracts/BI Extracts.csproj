@@ -136,6 +136,7 @@
     <Compile Include="Factories\DTSConstraintFactory.cs" />
     <Compile Include="Factories\DTSSKUFactory.cs" />
     <Compile Include="Factories\ExpeditePOFactory.cs" />
+    <Compile Include="Factories\FOQFactory.cs" />
     <Compile Include="Factories\HoldFactory.cs" />
     <Compile Include="Factories\IBIExtractFactory.cs" />
     <Compile Include="Factories\RDQFactory.cs" />

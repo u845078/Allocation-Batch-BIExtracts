@@ -35,6 +35,7 @@ namespace Footlocker.Logistics.Allocation.BI_Extracts
             serviceLocator.Register("StoreSeasonality", new StoreSeasonalityExtract(log, configSettings, biExtractDAO));
             serviceLocator.Register("Rdqs", new RDQExtract(log, configSettings, biExtractDAO));
             serviceLocator.Register("StoreBts", new StoreBTSExtract(log, configSettings, biExtractDAO));
+            serviceLocator.Register("Foqs", new FOQExtract(log, configSettings, biExtractDAO));
 
             try
             {
