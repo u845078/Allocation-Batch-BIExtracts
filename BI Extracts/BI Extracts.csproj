@@ -138,7 +138,9 @@
     <Compile Include="Factories\ExpeditePOFactory.cs" />
     <Compile Include="Factories\HoldFactory.cs" />
     <Compile Include="Factories\IBIExtractFactory.cs" />
+    <Compile Include="Factories\RDQFactory.cs" />
     <Compile Include="Factories\RingFenceFactory.cs" />
+    <Compile Include="Factories\StoreBTSFactory.cs" />
     <Compile Include="Factories\StoreRangeFactory.cs" />
     <Compile Include="Factories\StoreSeasonalityFactory.cs" />
     <Compile Include="Models\BILayout.cs" />

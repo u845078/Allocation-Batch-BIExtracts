@@ -70,7 +70,9 @@
     <Compile Include="ExpeditePOTests.cs" />
     <Compile Include="HoldTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RDQTests.cs" />
     <Compile Include="RingFenceTests.cs" />
+    <Compile Include="StoreBTSTests.cs" />
     <Compile Include="StoreRangeTests.cs" />
     <Compile Include="StoreSeasonalityTests.cs" />
   </ItemGroup>
